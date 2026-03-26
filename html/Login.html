@@ -12,6 +12,29 @@
 
   </head>
 
+  <script>
+    async function loginUser() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      const response = await fetch("/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+      alert(data.message);
+
+      if (response.ok) {
+        window.location.href = data.redirect;
+      }
+    }
+  </script>
+
+
   <body>
     <div class = "Page1">
 
@@ -30,16 +53,15 @@
       </div>
 
       <div class = "Box1" >
-        <input class = "Email" type = "text" placeholder="Enter your email">
+        <input class = "Email" id = "email"  type = "text" placeholder="Enter your email">
       </div>
 
       <div class = "Box2" >
-        <input class = "password" type = "password" placeholder="Enter your password">
+        <input class = "password" id = "password" type = "password" placeholder="Enter your password">
       </div>
 
       <div class = "login" >
-        <a href = "home.html">
-        <button class = "login1">
+        <button class = "login1" onclick="loginUser()">
           Log in
         </button>
         </a>
