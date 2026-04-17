@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/rate.css') }}">
+  <title>Rate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="page3">
+
+  <div class="logo-text">MessPulse</div>
+
+  <div class="card">
+
+    <h2 class="meal-title">Rate Today's Meal</h2>
+
+    <p class="meal-type" id="mealName">{{ selected_meal.capitalize() }}</p>
+
+    <form method="POST" action="{{ url_for('submit_review') }}">
+      <input type="hidden" name="meal_type" value="{{ selected_meal }}">
+      <input type="hidden" name="meal_date" value="{{ meal_date }}">
+      <input type="hidden" name="rating" id="ratingInput">
+
+      <div class="stars">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+      </div>
+
+      <textarea name="review_text" placeholder="Add optional comment..."></textarea>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+  const stars = document.querySelectorAll(".stars span");
+  const ratingInput = document.getElementById("ratingInput");
+  let rating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener("click", () => {
+      rating = star.getAttribute("data-value");
+      ratingInput.value = rating;
+
+      stars.forEach(s => {
+        if (s.getAttribute("data-value") <= rating) {
+          s.style.color = "#2E7D32";
+        } else {
+          s.style.color = "#ccc";
+        }
+      });
+    });
+  });
+
+  document.querySelector("form").addEventListener("submit", function(e) {
+    if (!ratingInput.value) {
+      e.preventDefault();
+      alert("Please select a rating before submitting.");
+    }
+  });
+</script>
+
+</body>
+</html>

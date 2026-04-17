@@ -105,7 +105,7 @@ body {
   border-radius: 17px;
   border-style:solid;
   border-width: 0.8px;
-  border-color: (167, 179, 165, 1);
+  border-color: rgba(167, 179, 165, 1);
 
 }
 
@@ -189,6 +189,10 @@ body {
 
 .microsoft1 {
   width: 25px;
+}
+
+button:active {
+  transform: scale(0.97);
 }
 
 

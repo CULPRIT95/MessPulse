@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/home.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="page2">
+
+  <div class="home-header">
+    <h2 class="logo-text">MessPulse</h2>
+  </div>
+
+  <h1 class="section-title">Today's Meals</h1>
+
+  <!-- BREAKFAST -->
+  <div class="meal-card">
+    <h3>Breakfast</h3>
+    <p class="meal-time">7:30 AM – 09:30 AM</p>
+
+    <p id="Breakfast-time" class="served-time">
+      {% if served_times.get('breakfast') %}
+        Served at {{ served_times.get('breakfast') }}
+      {% endif %}
+    </p>
+
+    {% if 'breakfast' in rated_meals %}
+      <button class="outline-btn" disabled>Rated</button>
+    {% elif served_times.get('breakfast') %}
+      <button class="outline-btn" onclick="goToRate('breakfast')">Rate</button>
+    {% else %}
+      <button class="outline-btn" onclick="goToQR('breakfast')">Select</button>
+    {% endif %}
+  </div>
+
+  <!-- LUNCH -->
+  <div class="meal-card">
+    <h3>Lunch</h3>
+    <p class="meal-time">12:00 PM – 3:00 PM</p>
+
+    <p id="Lunch-time" class="served-time">
+      {% if served_times.get('lunch') %}
+        Served at {{ served_times.get('lunch') }}
+      {% endif %}
+    </p>
+
+    {% if 'lunch' in rated_meals %}
+      <button class="outline-btn" disabled>Rated</button>
+    {% elif served_times.get('lunch') %}
+      <button class="outline-btn" onclick="goToRate('lunch')">Rate</button>
+    {% else %}
+      <button class="outline-btn" onclick="goToQR('lunch')">Select</button>
+    {% endif %}
+  </div>
+
+  <!-- SNACKS -->
+  <div class="meal-card">
+    <h3>Snacks</h3>
+    <p class="meal-time">5:00 PM – 6:00 PM</p>
+
+    <p id="Snacks-time" class="served-time">
+      {% if served_times.get('snacks') %}
+        Served at {{ served_times.get('snacks') }}
+      {% endif %}
+    </p>
+
+    {% if 'snacks' in rated_meals %}
+      <button class="outline-btn" disabled>Rated</button>
+    {% elif served_times.get('snacks') %}
+      <button class="outline-btn" onclick="goToRate('snacks')">Rate</button>
+    {% else %}
+      <button class="outline-btn" onclick="goToQR('snacks')">Select</button>
+    {% endif %}
+  </div>
+
+  <!-- DINNER -->
+  <div class="meal-card">
+    <h3>Dinner</h3>
+    <p class="meal-time">8:00 PM – 10:00 PM</p>
+
+    <p id="Dinner-time" class="served-time">
+      {% if served_times.get('dinner') %}
+        Served at {{ served_times.get('dinner') }}
+      {% endif %}
+    </p>
+
+    {% if 'dinner' in rated_meals %}
+      <button class="outline-btn" disabled>Rated</button>
+    {% elif served_times.get('dinner') %}
+      <button class="outline-btn" onclick="goToRate('dinner')">Rate</button>
+    {% else %}
+      <button class="outline-btn" onclick="goToQR('dinner')">Select</button>
+    {% endif %}
+  </div>
+
+</div>
+
+<script>
+function goToQR(meal) {
+    window.location.href = "/qr?meal=" + meal;
+}
+
+function goToRate(meal) {
+    window.location.href = "/rate?meal=" + meal;
+}
+</script>
+
+</body>
+</html>
